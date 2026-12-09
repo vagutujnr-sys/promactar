@@ -1,10 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ShieldCheck, Handshake, Clock, HardHat } from "lucide-react";
+import { ArrowRight, ShieldCheck, Handshake, Clock, HardHat, Quote } from "lucide-react";
 import heroRoad from "@/assets/hero-road.jpg";
-import paving from "@/assets/paving.jpg";
-import driveway from "@/assets/driveway.jpg";
-import tennis from "@/assets/tennis-court.jpg";
-import asphalt from "@/assets/asphalt.jpg";
+import { ChristmasSpecialDialog } from "@/components/ChristmasSpecialDialog";
+import { servicePages } from "@/lib/service-pages";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,10 +32,85 @@ export const Route = createFileRoute("/")({
 });
 
 const values = [
-  { icon: ShieldCheck, title: "Quality", text: "We believe quality should be evident in every stage of our work." },
-  { icon: Handshake, title: "Integrity", text: "We conduct our business with honesty, accountability and professionalism." },
-  { icon: Clock, title: "Reliability", text: "Our clients need a construction partner they can depend on." },
-  { icon: HardHat, title: "Professionalism", text: "We approach our work with discipline, attention to detail and respect for our clients." },
+  {
+    icon: ShieldCheck,
+    title: "Quality",
+    text: "We believe quality should be evident in every stage of our work.",
+  },
+  {
+    icon: Handshake,
+    title: "Integrity",
+    text: "We conduct our business with honesty, accountability and professionalism.",
+  },
+  {
+    icon: Clock,
+    title: "Reliability",
+    text: "Our clients need a construction partner they can depend on.",
+  },
+  {
+    icon: HardHat,
+    title: "Professionalism",
+    text: "We approach our work with discipline, attention to detail and respect for our clients.",
+  },
+];
+
+const testimonials = [
+  {
+    name: "Thabo Mokoena",
+    location: "Johannesburg, Gauteng",
+    role: "Commercial Property Developer",
+    quote:
+      "Promactar delivered excellent workmanship on our asphalt surfacing project. Their team demonstrated professionalism throughout, from site preparation to the final finish. We were particularly impressed by their attention to detail and commitment to quality.",
+  },
+  {
+    name: "Lerato Nkosi",
+    location: "Pretoria, Gauteng",
+    role: "Property Management",
+    quote:
+      "We were impressed by the quality of service provided by Promactar. The parking area resurfacing was handled efficiently, and the finished surface gave our property a much-improved appearance. A reliable team that takes pride in its work.",
+  },
+  {
+    name: "Michael van der Merwe",
+    location: "Centurion, Gauteng",
+    role: "Sports Facility Manager",
+    quote:
+      "Promactar did a fantastic job with our tennis court surfacing project. The attention to detail and quality of the finished playing surface exceeded our expectations. Their team was professional and responsive throughout.",
+  },
+  {
+    name: "Sipho Dlamini",
+    location: "Durban, KwaZulu-Natal",
+    role: "School Administrator",
+    quote:
+      "Our artificial sports pitch project required a contractor who understood the importance of quality and proper execution. Promactar approached the work professionally, and we appreciated their dedication to delivering a quality facility for our learners.",
+  },
+  {
+    name: "Anathi Jacobs",
+    location: "Cape Town, Western Cape",
+    role: "Commercial Property Owner",
+    quote:
+      "We had a very positive experience working with Promactar. Their asphalt paving team demonstrated good workmanship and maintained a professional approach throughout the project. We are pleased with the finished results.",
+  },
+  {
+    name: "Kabelo Molefe",
+    location: "Rustenburg, North West",
+    role: "Construction Project Manager",
+    quote:
+      "Promactar proved to be a dependable contractor. Their understanding of civil works, project coordination and commitment to delivering quality results made working with them a smooth experience. We would certainly consider them for future projects.",
+  },
+  {
+    name: "Nomsa Khumalo",
+    location: "Pietermaritzburg, KwaZulu-Natal",
+    role: "Recreation Facility Manager",
+    quote:
+      "The transformation of our sports court has been impressive. Promactar paid attention to the finishing and overall presentation of the surface. Their team was professional, and we appreciate the quality of the completed work.",
+  },
+  {
+    name: "Pieter Botha",
+    location: "Bloemfontein, Free State",
+    role: "Infrastructure Development Client",
+    quote:
+      "From the initial discussions to project completion, Chris And Team maintained a professional standard. Their team demonstrated commitment, good workmanship and an understanding of our requirements. We are happy with the overall project experience.",
+  },
 ];
 
 function Home() {
@@ -79,6 +159,7 @@ function Home() {
             >
               Our services
             </Link>
+            <ChristmasSpecialDialog />
           </div>
         </div>
         <div className="road-dashes relative opacity-40" />
@@ -96,9 +177,8 @@ function Home() {
               road construction, paving, driveways, tennis courts and related surface works.
             </p>
             <p className="mt-4 text-muted-foreground">
-              From preparation and groundwork through to construction, finishing and completion,
-              our objective is to deliver work that meets the needs and expectations of our
-              clients.
+              From preparation and groundwork through to construction, finishing and completion, our
+              objective is to deliver work that meets the needs and expectations of our clients.
             </p>
             <Link
               to="/about"
@@ -122,45 +202,51 @@ function Home() {
       <section className="surface-dark">
         <div className="mx-auto max-w-6xl px-4 py-20">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">What we do</p>
-          <h2 className="mt-3 text-3xl md:text-4xl">Construction solutions</h2>
+          <h2 className="mt-3 text-3xl md:text-4xl">Construction services</h2>
+          <p className="mt-4 max-w-2xl text-asphalt-foreground/70">
+            Explore the work we do and follow each service to a dedicated guide for planning your
+            project.
+          </p>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {[
-              { img: paving, title: "Brick Paving", text: "Professional paving solutions for residential, commercial and outdoor spaces." },
-              { img: driveway, title: "Domestic Driveways", text: "Durable and attractive driveway construction for residential properties." },
-              { img: tennis, title: "Tennis Courts", text: "Professional construction and surface development for tennis and recreational facilities." },
-            ].map((s) => (
+            {Object.values(servicePages).map((service) => (
               <article
-                key={s.title}
+                key={service.href}
                 className="group overflow-hidden rounded-2xl border border-white/10 bg-white/5"
               >
-                <img
-                  src={s.img}
-                  alt={s.title}
-                  width={1200}
-                  height={900}
-                  loading="lazy"
-                  className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                <Link to={service.href} className="block overflow-hidden">
+                  <img
+                    src={service.image}
+                    alt={service.imageAlt}
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                    className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </Link>
                 <div className="p-5">
-                  <h3 className="text-lg">{s.title}</h3>
-                  <p className="mt-2 text-sm text-asphalt-foreground/70">{s.text}</p>
+                  <h3 className="text-lg">
+                    <Link to={service.href} className="transition-colors hover:text-primary">
+                      {service.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-sm text-asphalt-foreground/70">{service.summary}</p>
+                  <Link
+                    to={service.href}
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-primary"
+                  >
+                    Explore service <ArrowRight className="h-4 w-4" />
+                  </Link>
                 </div>
               </article>
             ))}
           </div>
-          <Link
-            to="/services"
-            className="mt-8 inline-flex items-center gap-2 font-bold uppercase tracking-wide text-primary"
-          >
-            View all services <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
       </section>
 
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-2">
         <img
-          src={asphalt}
-          alt="Asphalt being laid by a paver machine with road crew"
+          src={servicePages.roadConstruction.image}
+          alt={servicePages.roadConstruction.imageAlt}
           width={1200}
           height={900}
           loading="lazy"
@@ -180,6 +266,65 @@ function Home() {
           >
             Explore road works <ArrowRight className="h-4 w-4" />
           </Link>
+        </div>
+      </section>
+
+      <section className="surface-dark overflow-hidden">
+        <div className="mx-auto max-w-6xl px-4 py-20">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">
+                Client testimonials
+              </p>
+              <h2 className="mt-3 max-w-2xl text-3xl md:text-4xl">
+                Trusted across South Africa
+              </h2>
+              <p className="mt-4 max-w-xl text-asphalt-foreground/70">
+                Feedback from clients who have trusted Promactar with their paving,
+                surfacing and civil construction projects.
+              </p>
+            </div>
+          </div>
+
+          <Carousel
+            opts={{ align: "start", loop: true }}
+            className="mt-10"
+            aria-label="Client testimonials"
+          >
+            <CarouselContent className="-ml-4">
+              {testimonials.map((testimonial) => (
+                <CarouselItem
+                  key={testimonial.name}
+                  className="pl-4 md:basis-1/2 lg:basis-1/3"
+                >
+                  <article className="relative flex h-full min-h-96 flex-col rounded-2xl border border-white/10 bg-white/[0.07] p-6 transition-colors hover:border-primary/60">
+                    <Quote
+                      className="h-9 w-9 text-primary"
+                      fill="currentColor"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                    <blockquote className="mt-5 flex-1 text-base leading-relaxed text-asphalt-foreground/85">
+                      &ldquo;{testimonial.quote}&rdquo;
+                    </blockquote>
+                    <footer className="mt-7 border-t border-white/10 pt-5">
+                      <p className="font-bold uppercase tracking-wide text-asphalt-foreground">
+                        {testimonial.name}
+                      </p>
+                      <p className="mt-1 text-sm font-semibold text-primary">{testimonial.role}</p>
+                      <p className="mt-1 text-xs text-asphalt-foreground/55">
+                        {testimonial.location}
+                      </p>
+                    </footer>
+                  </article>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <div className="mt-8 flex justify-end gap-3">
+              <CarouselPrevious className="static h-11 w-11 translate-y-0 rounded-full border-white/20 bg-transparent text-asphalt-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground" />
+              <CarouselNext className="static h-11 w-11 translate-y-0 rounded-full border-white/20 bg-transparent text-asphalt-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground" />
+            </div>
+          </Carousel>
         </div>
       </section>
 

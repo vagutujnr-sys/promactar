@@ -3,6 +3,7 @@ import { MapPin, Phone, Mail, Globe } from "lucide-react";
 import googleAnalyticsLogo from "@/assets/google-analytics.svg";
 import googleSearchConsoleLogo from "@/assets/google-search-console.svg";
 import logo from "@/assets/promactar-logo.png";
+import { servicePages } from "@/lib/service-pages";
 
 export function SiteFooter() {
   return (
@@ -32,7 +33,10 @@ export function SiteFooter() {
               { to: "/", label: "Home" },
               { to: "/about", label: "About Us" },
               { to: "/services", label: "Our Services" },
-              { to: "/road-construction", label: "Asphalt & Road Construction" },
+              ...Object.values(servicePages).map((service) => ({
+                to: service.href,
+                label: service.title,
+              })),
               { to: "/gallery", label: "Project Gallery" },
               { to: "/contact", label: "Get In Touch" },
               { to: "/sitemap", label: "Sitemap" },

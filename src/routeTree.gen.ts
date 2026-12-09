@@ -11,14 +11,19 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BrickPavingRouteImport } from './routes/brick-paving'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DrivewaysRouteImport } from './routes/driveways'
+import { Route as EarthworksRouteImport } from './routes/earthworks'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as IndustrialSurfacesRouteImport } from './routes/industrial-surfaces'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RoadConstructionRouteImport } from './routes/road-construction'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SiteVisitRouteImport } from './routes/site-visit'
 import { Route as SitemapRouteImport } from './routes/sitemap'
+import { Route as TennisCourtsRouteImport } from './routes/tennis-courts'
 import { Route as TermsRouteImport } from './routes/terms'
 
 const IndexRoute = IndexRouteImport.update({
@@ -31,6 +36,11 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BrickPavingRoute = BrickPavingRouteImport.update({
+  id: '/brick-paving',
+  path: '/brick-paving',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CareersRoute = CareersRouteImport.update({
   id: '/careers',
   path: '/careers',
@@ -41,9 +51,24 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DrivewaysRoute = DrivewaysRouteImport.update({
+  id: '/driveways',
+  path: '/driveways',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EarthworksRoute = EarthworksRouteImport.update({
+  id: '/earthworks',
+  path: '/earthworks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustrialSurfacesRoute = IndustrialSurfacesRouteImport.update({
+  id: '/industrial-surfaces',
+  path: '/industrial-surfaces',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -71,6 +96,11 @@ const SitemapRoute = SitemapRouteImport.update({
   path: '/sitemap',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TennisCourtsRoute = TennisCourtsRouteImport.update({
+  id: '/tennis-courts',
+  path: '/tennis-courts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -80,41 +110,56 @@ const TermsRoute = TermsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/brick-paving': typeof BrickPavingRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/driveways': typeof DrivewaysRoute
+  '/earthworks': typeof EarthworksRoute
   '/gallery': typeof GalleryRoute
+  '/industrial-surfaces': typeof IndustrialSurfacesRoute
   '/privacy': typeof PrivacyRoute
   '/road-construction': typeof RoadConstructionRoute
   '/services': typeof ServicesRoute
   '/site-visit': typeof SiteVisitRoute
   '/sitemap': typeof SitemapRoute
+  '/tennis-courts': typeof TennisCourtsRoute
   '/terms': typeof TermsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/brick-paving': typeof BrickPavingRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/driveways': typeof DrivewaysRoute
+  '/earthworks': typeof EarthworksRoute
   '/gallery': typeof GalleryRoute
+  '/industrial-surfaces': typeof IndustrialSurfacesRoute
   '/privacy': typeof PrivacyRoute
   '/road-construction': typeof RoadConstructionRoute
   '/services': typeof ServicesRoute
   '/site-visit': typeof SiteVisitRoute
   '/sitemap': typeof SitemapRoute
+  '/tennis-courts': typeof TennisCourtsRoute
   '/terms': typeof TermsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/brick-paving': typeof BrickPavingRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/driveways': typeof DrivewaysRoute
+  '/earthworks': typeof EarthworksRoute
   '/gallery': typeof GalleryRoute
+  '/industrial-surfaces': typeof IndustrialSurfacesRoute
   '/privacy': typeof PrivacyRoute
   '/road-construction': typeof RoadConstructionRoute
   '/services': typeof ServicesRoute
   '/site-visit': typeof SiteVisitRoute
   '/sitemap': typeof SitemapRoute
+  '/tennis-courts': typeof TennisCourtsRoute
   '/terms': typeof TermsRoute
 }
 export interface FileRouteTypes {
@@ -122,54 +167,74 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/brick-paving'
     | '/careers'
     | '/contact'
+    | '/driveways'
+    | '/earthworks'
     | '/gallery'
+    | '/industrial-surfaces'
     | '/privacy'
     | '/road-construction'
     | '/services'
     | '/site-visit'
     | '/sitemap'
+    | '/tennis-courts'
     | '/terms'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/brick-paving'
     | '/careers'
     | '/contact'
+    | '/driveways'
+    | '/earthworks'
     | '/gallery'
+    | '/industrial-surfaces'
     | '/privacy'
     | '/road-construction'
     | '/services'
     | '/site-visit'
     | '/sitemap'
+    | '/tennis-courts'
     | '/terms'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/brick-paving'
     | '/careers'
     | '/contact'
+    | '/driveways'
+    | '/earthworks'
     | '/gallery'
+    | '/industrial-surfaces'
     | '/privacy'
     | '/road-construction'
     | '/services'
     | '/site-visit'
     | '/sitemap'
+    | '/tennis-courts'
     | '/terms'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BrickPavingRoute: typeof BrickPavingRoute
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
+  DrivewaysRoute: typeof DrivewaysRoute
+  EarthworksRoute: typeof EarthworksRoute
   GalleryRoute: typeof GalleryRoute
+  IndustrialSurfacesRoute: typeof IndustrialSurfacesRoute
   PrivacyRoute: typeof PrivacyRoute
   RoadConstructionRoute: typeof RoadConstructionRoute
   ServicesRoute: typeof ServicesRoute
   SiteVisitRoute: typeof SiteVisitRoute
   SitemapRoute: typeof SitemapRoute
+  TennisCourtsRoute: typeof TennisCourtsRoute
   TermsRoute: typeof TermsRoute
 }
 
@@ -189,6 +254,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/brick-paving': {
+      id: '/brick-paving'
+      path: '/brick-paving'
+      fullPath: '/brick-paving'
+      preLoaderRoute: typeof BrickPavingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/careers': {
       id: '/careers'
       path: '/careers'
@@ -203,11 +275,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/driveways': {
+      id: '/driveways'
+      path: '/driveways'
+      fullPath: '/driveways'
+      preLoaderRoute: typeof DrivewaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/earthworks': {
+      id: '/earthworks'
+      path: '/earthworks'
+      fullPath: '/earthworks'
+      preLoaderRoute: typeof EarthworksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gallery': {
       id: '/gallery'
       path: '/gallery'
       fullPath: '/gallery'
       preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industrial-surfaces': {
+      id: '/industrial-surfaces'
+      path: '/industrial-surfaces'
+      fullPath: '/industrial-surfaces'
+      preLoaderRoute: typeof IndustrialSurfacesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -245,6 +338,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tennis-courts': {
+      id: '/tennis-courts'
+      path: '/tennis-courts'
+      fullPath: '/tennis-courts'
+      preLoaderRoute: typeof TennisCourtsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -258,14 +358,19 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BrickPavingRoute: BrickPavingRoute,
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,
+  DrivewaysRoute: DrivewaysRoute,
+  EarthworksRoute: EarthworksRoute,
   GalleryRoute: GalleryRoute,
+  IndustrialSurfacesRoute: IndustrialSurfacesRoute,
   PrivacyRoute: PrivacyRoute,
   RoadConstructionRoute: RoadConstructionRoute,
   ServicesRoute: ServicesRoute,
   SiteVisitRoute: SiteVisitRoute,
   SitemapRoute: SitemapRoute,
+  TennisCourtsRoute: TennisCourtsRoute,
   TermsRoute: TermsRoute,
 }
 export const routeTree = rootRouteImport

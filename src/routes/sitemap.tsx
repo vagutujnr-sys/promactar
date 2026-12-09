@@ -29,8 +29,18 @@ const pageGroups = [
       { to: "/", label: "Home" },
       { to: "/about", label: "About Us" },
       { to: "/services", label: "Our Services" },
-      { to: "/road-construction", label: "Asphalt & Road Construction" },
       { to: "/gallery", label: "Project Gallery" },
+    ],
+  },
+  {
+    title: "Services",
+    links: [
+      { to: "/brick-paving", label: "Brick Paving" },
+      { to: "/earthworks", label: "Earthworks & Site Preparation" },
+      { to: "/driveways", label: "Domestic Driveways" },
+      { to: "/tennis-courts", label: "Tennis Courts" },
+      { to: "/industrial-surfaces", label: "Industrial Surfaces" },
+      { to: "/road-construction", label: "Asphalt & Road Construction" },
     ],
   },
   {
@@ -60,7 +70,7 @@ function Sitemap() {
       />
 
       <section className="mx-auto max-w-6xl px-4 py-20">
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {pageGroups.map((group) => (
             <div key={group.title} className="border-t-4 border-primary pt-5">
               <h2 className="text-xl">{group.title}</h2>
