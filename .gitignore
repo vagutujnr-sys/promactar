@@ -31,3 +31,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local assessment capture and source archive
+/assessment/
+/promactar-main.zip
